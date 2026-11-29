@@ -256,8 +256,8 @@ body.dark-mode .home-logo{background:transparent; border:none; box-shadow:none;}
   .lang-pill-group .lang-btn{padding:6px 7px; font-size:.7rem;}
   .topbar-theme, .topbar-menu-btn{width:34px; height:34px; min-width:34px; font-size:1rem;}
 }
-.page-jumpers{position:fixed; inset-inline-end:12px; bottom:14px; z-index:50; display:flex; flex-direction:column; gap:8px;}
-.page-jump{width:42px; height:42px; border-radius:12px; border:1px solid var(--line-strong); background:var(--card); color:var(--ink); box-shadow:0 8px 22px rgba(15,23,42,.16); display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:1.2rem; font-weight:700;}
+.page-jumpers{position:fixed; inset-inline-end:4px; bottom:12px; z-index:50; display:flex; flex-direction:column; gap:6px;}
+.page-jump{width:38px; height:38px; border-radius:11px; border:1px solid var(--line-strong); background:var(--card); color:var(--ink); box-shadow:0 5px 14px rgba(15,23,42,.14); display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:1.05rem; font-weight:700;}
 .page-jump:hover{border-color:var(--accent); color:var(--accent);}
 
 /* ===== 7) الصفحة الرئيسية وهيدر الأداة ===== */
@@ -614,8 +614,12 @@ body.rm-on .page-jumpers{bottom:68px}
 .qs-ok{background:#DCFCE7;color:#166534}
 .qs-bad{background:#FEE2E2;color:#991B1B}
 .qs-skip{background:#FEE2E2;color:#991B1B;border:1px dashed #DC2626}
+.qstatus{display:flex;justify-content:center;margin:-2px 0 10px}
+.qstatus .qs{margin-inline-start:0}
 .mcq.q-ok,.random-quiz-card.q-ok{border-color:#16A34A;box-shadow:0 0 0 2px rgba(22,163,74,.2)}
 .mcq.q-bad,.mcq.q-skip,.random-quiz-card.q-bad,.random-quiz-card.q-skip{border-color:#DC2626;box-shadow:0 0 0 2px rgba(220,38,38,.2)}
+body.dark-mode .mcq.q-ok,body.dark-mode .random-quiz-card.q-ok,body.dark-mode .sa.q-ok,body.dark-mode .flash.q-ok{border-color:#22C55E;box-shadow:0 0 0 2px rgba(34,197,94,.35),0 12px 36px rgba(0,0,0,.28)}
+body.dark-mode .mcq.q-bad,body.dark-mode .mcq.q-skip,body.dark-mode .random-quiz-card.q-bad,body.dark-mode .random-quiz-card.q-skip{border-color:#F87171;box-shadow:0 0 0 2px rgba(248,113,113,.35),0 12px 36px rgba(0,0,0,.28)}
 .sess-m{flex-wrap:nowrap;gap:5px;overflow:hidden}
 .sess-m .tag{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(10px,2.9vw,12px);padding:2px 8px}
 .pdf-t{text-align:center;color:#0F7B73;font-size:24px;text-decoration:underline;margin:0 0 18px}
@@ -636,6 +640,40 @@ body.rm-on .page-jumpers{bottom:68px}
 .focus-item{border-bottom:1.5px solid var(--line-strong)}
 .focus-item:last-child{border-bottom:none}
 .focus-qnum{display:inline-block;background:linear-gradient(135deg,#0F766E,#155E75);color:#fff;border-radius:10px;padding:3px 14px;font-weight:800;font-size:13px;box-shadow:0 4px 12px rgba(15,118,110,.38);margin-bottom:10px}
+
+.qhead{direction:ltr;justify-content:space-between;flex-wrap:wrap}
+.qmeta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end;direction:rtl}
+.qs{margin-inline-start:0}
+.hid-f,.hid-e{display:none!important}
+.evbar{display:flex;gap:6px;margin:0 0 12px;padding:6px;background:var(--input-bg);border:1px solid var(--line);border-radius:14px}
+.ev{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;border:none;border-radius:10px;padding:8px 4px;font:inherit;font-size:12px;font-weight:800;background:transparent;color:var(--muted);cursor:pointer;white-space:nowrap}
+.ev i{font-style:normal;font-size:14px}
+.ev b{background:rgba(0,0,0,.08);border-radius:9px;padding:0 6px;font-size:11px}
+.ev-ok i{color:#16A34A}.ev-bad i{color:#DC2626}.ev-skip i{color:#D97706}
+.ev.on{background:var(--card);box-shadow:0 2px 8px rgba(15,23,42,.15);color:var(--ink)}
+.ev-ok.on{background:#DCFCE7;color:#166534}
+.ev-bad.on{background:#FEE2E2;color:#991B1B}
+.ev-skip.on{background:#FEF3C7;color:#92400E}
+
+.qhead{flex-wrap:nowrap;margin-bottom:6px}
+.qmeta{flex:0 1 auto;min-width:0;flex-wrap:nowrap}
+.qtopic{color:var(--muted);font-size:13px;margin:-4px 0 12px;text-align:start}
+.evbar{gap:4px;padding:5px;overflow:hidden}
+.ev{flex:1 1 0;min-width:0;gap:3px;padding:8px 2px;font-size:clamp(10px,3vw,12px);overflow:hidden}
+.ev i{font-size:12px}
+.ev i:empty{display:none}
+.ev b{padding:0 5px;font-size:clamp(9.5px,2.8vw,11px)}
+
+/* ===== صور الأسئلة ===== */
+.qimg{background:#fff; border:1px solid var(--line); border-radius:10px; padding:8px; margin:0 0 14px; text-align:center; direction:ltr;}
+.qimg img{max-width:100%; max-height:380px; width:auto; height:auto; object-fit:contain; display:inline-block; vertical-align:middle;}
+.pimgs{display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 0;}
+.pimgs:empty{display:none;}
+.pimg{position:relative; width:84px; height:84px; border:1px solid var(--line); border-radius:10px; background:#fff; overflow:hidden;}
+.pimg img{width:100%; height:100%; object-fit:contain; display:block;}
+.pimg .pn{position:absolute; top:3px; inset-inline-start:3px; background:var(--teal,#0f7b73); color:#fff; font-size:.7rem; font-weight:700; border-radius:6px; padding:1px 6px; font-family:'JetBrains Mono',monospace;}
+.pimg .px{position:absolute; bottom:3px; inset-inline-end:3px; border:0; background:rgba(0,0,0,.62); color:#fff; border-radius:6px; width:22px; height:22px; cursor:pointer; font-size:.75rem; line-height:22px; padding:0;}
+.img-rule-ta{width:100%; margin-top:6px; min-height:64px !important; font-size:.88rem;}
 </style>
 </head>
 <body>
@@ -689,19 +727,13 @@ body.rm-on .page-jumpers{bottom:68px}
 </div>
 
 <!-- ===== TOOL VIEW (RecallMan) ===== -->
-<div class="wrap view-hidden" id="tool-recallman">
+<div class="wrap view-hidden detailed" id="tool-recallman">
   <div class="tool-header">
     <p class="tool-name">RecallMan</p>
     <p>تحويل ملاحظاتك إلى أسئلة اختيار من متعدد، وأسئلة سريرية، وإجابات قصيرة وطويلة، وصح/خطأ، وبطاقات مراجعة — بمستوى صعوبة تختاره.</p>
   </div>
 
-  <div id="rmChooser"><div class="card" style="text-align:center"><h2>اختر طريقة العمل</h2>
-    <div class="mode-grid">
-      <div class="mode-card" onclick="rmSetMode('simple')" role="button" tabindex="0"><b>الوضع المبسط</b><p>الإعدادات المعتادة: الصعوبة والأعداد واللغة. سريع ومباشر.</p></div>
-      <div class="mode-card" onclick="rmSetMode('detailed')" role="button" tabindex="0"><b>الوضع المفصّل</b><p>برومبت امتحاني موسّع: تركيز الأسئلة، عمق الشرح، قواعد الصياغة، شارات المواضع، وسجل لأعمالك.</p></div>
-    </div></div></div>
-  <div id="rmBody" style="display:none">
-  <div class="mode-bar"><span class="mode-name" id="rmModeLbl"></span><button class="btn-secondary" onclick="rmChoose()">تغيير الوضع</button></div>
+  <div id="rmBody">
   <div id="rmP_home">
   <div class="card">
     <h2>مفتاح Gemini API</h2>
@@ -809,6 +841,9 @@ body.rm-on .page-jumpers{bottom:68px}
       </div>
       <textarea id="promptFallbackBox" readonly style="display:none; margin-bottom:10px;"></textarea>
       <textarea id="pastedResponse" placeholder="ألصق هنا رد الـ AI كاملًا..."></textarea>
+      <div class="pimgs" id="pasteImgs"></div>
+      <p class="hint" style="margin-top:8px">يمكنك لصق صور (Ctrl+V) داخل الصندوق مع النص، أو <label for="pasteImgInput" style="color:var(--teal);cursor:pointer;text-decoration:underline">رفع صور</label>؛ تُوضع تلقائيًا في بطاقات الأسئلة ويبدأ التحويل فورًا.</p>
+      <input type="file" id="pasteImgInput" accept="image/*" multiple style="display:none" onchange="pasteImgFiles(this.files); this.value=''">
       <div class="row" style="margin-top:8px;">
         <button class="btn-primary" onclick="parsePastedResponse()">تحويل الرد إلى أسئلة</button>
         <span class="status" id="pasteStatus"></span>
@@ -930,7 +965,7 @@ body.rm-on .page-jumpers{bottom:68px}
    ============================================================ */
 
 /* ===== 1) الثوابت ===== */
-const VERSION = 'V14';
+const VERSION = 'V16';
 // تسجيل الأدوات: أداة جديدة = عنصر هنا + <div class="wrap view-hidden" id="tool-ID"> في الصفحة
 const TOOLS = [
   {id:'recallman', icon:'🧠', name:'RecallMan', desc:'حوّل محاضراتك إلى أسئلة متنوعة وبطاقات مراجعة بمستوى صعوبة تختاره.'},
@@ -1003,7 +1038,7 @@ const MANUAL_READABLE_INSTRUCTIONS = `تعليمات صارمة للرد:
 
 
 /* ===== الوضع المفصّل: البرومبت الامتحاني الموسّع ===== */
-let rmMode = 'simple', curFileName = null;
+let rmMode = 'detailed', curFileName = null;
 const YIELD_AR = {high_yield:'متكرر في الامتحانات', exam_trap:'فخ امتحاني', subtle_nuance:'تفصيلة دقيقة', differential_pivot:'نقطة تفريق', core_concept:'مفهوم أساسي'};
 const isTrap = q => ['exam_trap','subtle_nuance','differential_pivot'].includes(q.exam_yield);
 const metaHtml = q => (q.exam_yield || q.topic_tag) ? `<div class="meta">${q.exam_yield ? `<span class="badge">${YIELD_AR[q.exam_yield] || q.exam_yield}</span>` : ''}${q.topic_tag ? `<span class="tag">${q.topic_tag}</span>` : ''}</div>` : '';
@@ -1055,7 +1090,7 @@ const ruleSave = () => { try{ localStorage.setItem(RULE_KEY, JSON.stringify(rule
 ruleSt.edits = ruleSt.edits || {}; let ruleEditing = null;
 const ruleText = r => ruleSt.edits[r.id] || r.d;
 const activeRules = () => [...RULES.filter(r => !ruleSt.off.includes(r.id)).map(ruleText), ...ruleSt.custom.filter(c => !c.off).map(c => c.d)];
-const ruleCount = () => { $('ruleCount').textContent = activeRules().length + ' مفعّلة'; };
+const ruleCount = () => { $('ruleCount').textContent = (activeRules().length + (imgOn() ? 1 : 0)) + ' مفعّلة'; };
 function ruleToggle(id, custom){
   if(custom) ruleSt.custom[id].off = !ruleSt.custom[id].off;
   else { const k = ruleSt.off.indexOf(id); k < 0 ? ruleSt.off.push(id) : ruleSt.off.splice(k, 1); }
@@ -1076,9 +1111,105 @@ function rulesRender(){
   const btn = (c, fn, t) => `<button type="button" class="chip ${c}" onclick="${fn}">${t}</button>`;
   const row = (k, t, d, on, fn, edited) => `<div class="rule-row"><input type="checkbox" ${on ? 'checked' : ''} onchange="${fn}"><div class="rule-body"><b>${t}${edited ? ' <span class="tag">(معدّلة)</span>' : ''}</b>${ruleEditing === k ? `<textarea id="ruleEd" rows="4">${libEsc(d)}</textarea><div class="chips" style="margin:6px 0 0">${btn('on', `ruleEditSave('${k}')`, 'حفظ')}${btn('', 'ruleEdit(null)', 'إلغاء')}${k[0] !== 'c' && ruleSt.edits[k] ? btn('', `ruleEditReset('${k}')`, 'استعادة الأصلي') : ''}</div>` : `<br><span class="hint">${libEsc(d)}</span>`}</div><button type="button" class="rule-pen" onclick="ruleEdit('${k}')" title="تعديل">✏️</button>${k[0] === 'c' ? `<button type="button" class="lib-del" onclick="ruleDel(${k.slice(1)})" title="حذف">🗑</button>` : ''}</div>`;
   b.innerHTML = RULE_GRPS.map((g, gi) => `<details class="rule-grp" style="margin:0;border:0"><summary>${g}</summary>${RULES.filter(r => r.g === gi).map(r => row(r.id, r.t, ruleText(r), !ruleSt.off.includes(r.id), `ruleToggle('${r.id}')`, !!ruleSt.edits[r.id])).join('')}</details>`).join('')
+    + imgRuleHtml()
     + (ruleSt.custom.length ? `<details class="rule-grp" style="margin:0;border:0"><summary>قواعدي الخاصة</summary>${ruleSt.custom.map((c, i) => row('c' + i, 'قاعدة خاصة ' + (i + 1), c.d, !c.off, `ruleToggle(${i},1)`, false)).join('')}</details>` : '');
   b.querySelectorAll('details').forEach((d, i) => { if(open[i] !== undefined) d.open = open[i]; });
   ruleCount();
+}
+
+/* ===== قاعدة الصور ===== */
+const IMG_KEY = 'rm_img_rule_v1';
+let imgSt = {on:false, topic:''};
+try{ Object.assign(imgSt, JSON.parse(localStorage.getItem(IMG_KEY) || '{}')); }catch(e){}
+const imgSave = () => { try{ localStorage.setItem(IMG_KEY, JSON.stringify(imgSt)); }catch(e){} };
+const imgOn = () => !!imgSt.on && !!(imgSt.topic || '').trim();
+function imgToggle(v){ imgSt.on = !!v; imgSave(); ruleCount(); const s = document.querySelector('#imgRuleGrp > summary'); if(s) s.textContent = 'الصور' + (imgSt.on ? ' ✓' : ''); }
+function imgTopicSet(v){ imgSt.topic = v; imgSave(); ruleCount(); const s = document.querySelector('#imgRuleGrp > summary'); if(s) s.textContent = 'الصور' + (imgSt.on ? ' ✓' : ''); }
+function imgRuleHtml(){
+  return `<details class="rule-grp" id="imgRuleGrp" style="margin:0;border:0"><summary>الصور${imgSt.on ? ' ✓' : ''}</summary><div class="rule-row"><input type="checkbox" id="imgOn" ${imgSt.on ? 'checked' : ''} onchange="imgToggle(this.checked)"><div class="rule-body"><b>الصور</b><br><span class="hint">الصور متوقفة افتراضيًا. فعّل المربع واكتب الموضوع الذي تريد صورًا له (مثال: رسومات شجرة العائلة في الوراثة). سيضع المولّد صورة أو رسمًا مع بعض الأسئلة فقط، ويظهر الرسم بعد نص السؤال وقبل الاختيارات.</span><textarea class="img-rule-ta" id="imgTopic" rows="2" placeholder="مثال: مخططات شجرة العائلة (pedigree) في الوراثة" oninput="imgTopicSet(this.value)">${libEsc(imgSt.topic || '')}</textarea></div></div></details>`;
+}
+// مصدر الصورة: كود SVG، أو data URI، أو رابط https. أي شيء آخر (مثل IMG1) يُهمل هنا
+function imgSrc(v){
+  if(typeof v !== 'string') return '';
+  let s = v.trim(); if(!s) return '';
+  const m = s.match(/<svg[\s\S]*<\/svg>/i);
+  if(m){ s = m[0]; if(!/xmlns\s*=/.test(s.slice(0, 300))) s = s.replace(/<svg/i, '<svg xmlns="http://www.w3.org/2000/svg"'); return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s); }
+  if(/^data:image\/(png|jpe?g|gif|webp|svg\+xml)[;,]/i.test(s)) return s;
+  if(/^https:\/\/\S+$/i.test(s)) return s;
+  return '';
+}
+const qImg = q => { const s = imgSrc(q && q.image); return s ? `<div class="qimg"><img src="${s.replace(/"/g, '&quot;')}" alt="" onerror="this.parentNode.style.display='none'"></div>` : ''; };
+function imgNote(mode){
+  if(!imgOn()) return '';
+  const topic = imgSt.topic.trim();
+  const base = `\n\n## الصور (قاعدة إضافية)\nأرفق صورة أو رسمًا توضيحيًا مع بعض الأسئلة فقط، وليس كلها (نحو ربعها تقريبًا من أسئلة MCQ والسريرية وصح/خطأ، وسؤال واحد على الأقل)، في هذا الموضوع: «${topic}». الصورة يجب أن تكون جزءًا من معطيات السؤال لا زخرفة، ولا تكشف الإجابة الصحيحة. تظهر الصورة بعد نص السؤال وقبل الاختيارات، فلا تكتب في نص السؤال أن الصورة «أدناه» أو «في الأسفل».`;
+  const svg = ` الرسم يُكتب كود SVG صالحًا في الحقل image_svg داخل نفس عنصر السؤال: يبدأ بـ <svg ويحتوي viewBox وخلفية بيضاء (rect) ولا يزيد عن نحو 4000 حرف، وكل خصائصه بعلامات اقتباس مفردة (') وليس مزدوجة، دون سكربتات ولا صور أو خطوط خارجية، والنصوص داخله قصيرة وبنفس لغة الأسئلة، وبألوان داكنة واضحة على الخلفية البيضاء. الأسئلة التي ليس لها صورة تكون قيمة image_svg فيها نصًا فارغًا "".`;
+  if(mode === 'readable') return base + '\nضع الصورة أو الرسم (SVG أو صورة مولّدة) في الرد مباشرة بعد نص السؤال وقبل الاختيارات.';
+  if(mode === 'json') return base + svg + `\nاستثناء من قاعدة عدم إضافة مفاتيح: الحقل image_svg مسموح فقط في عناصر mcqs وclinical وtrue_false.\nإذا كان تطبيقك يولّد صورًا حقيقية ولا يكفي SVG لدقة الرسم (مثل أشكال معقدة)، فولّد الصورة نفسها وضع في image_svg رمزًا مرجعيًا بدل الكود: IMG1 للصورة الأولى ثم IMG2 وهكذا بالترتيب. لا تضع روابط ولا data: داخل الـ JSON. سأضع الصور نفسها في صندوق اللصق في الموقع مع الرد بالترتيب ذاته، وسيربطها الموقع بأسئلتها.`;
+  return base + svg;
+}
+function imgSchema(s){
+  if(!imgOn()) return s;
+  const c = JSON.parse(JSON.stringify(s));
+  ['mcqs', 'clinical', 'true_false'].forEach(k => { const it = c.properties[k].items; it.properties.image_svg = {type:'string'}; it.required.push('image_svg'); });
+  return c;
+}
+/* صور اللصق: تُضغط ثم تُربط بالأسئلة */
+let pendingImgs = [], pasteAutoId = null;
+function shrinkImg(srcUrl){
+  return new Promise(res => {
+    const im = new Image();
+    im.onload = () => {
+      const M = 1000, r = Math.min(1, M / Math.max(im.naturalWidth, im.naturalHeight)), w = Math.max(1, Math.round(im.naturalWidth * r)), h = Math.max(1, Math.round(im.naturalHeight * r));
+      const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+      const cx = cv.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, w, h); cx.drawImage(im, 0, 0, w, h);
+      let out = cv.toDataURL('image/png'); if(out.length > 500000) out = cv.toDataURL('image/jpeg', .85);
+      res(out);
+    };
+    im.onerror = () => res(null);
+    im.src = srcUrl;
+  });
+}
+const readAsDataUrl = f => new Promise(res => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => res(null); r.readAsDataURL(f); });
+async function addPendingImg(srcUrl){
+  const d = await shrinkImg(srcUrl);
+  if(d) pendingImgs.push(d); else showToast('تعذّر قراءة إحدى الصور.');
+}
+function renderPasteImgs(){
+  const b = $('pasteImgs'); if(!b) return;
+  b.innerHTML = pendingImgs.map((s, i) => `<div class="pimg"><img src="${s}" alt=""><span class="pn">${i + 1}</span><button type="button" class="px" onclick="pasteImgDel(${i})" title="حذف">✕</button></div>`).join('');
+}
+function pasteImgDel(i){ pendingImgs.splice(i, 1); renderPasteImgs(); }
+async function pasteImgFiles(files){
+  const list = [...files].filter(f => /^image\//.test(f.type)); if(!list.length) return;
+  for(const f of list){ const u = await readAsDataUrl(f); if(u) await addPendingImg(u); }
+  renderPasteImgs(); pasteAuto();
+}
+function pasteAuto(){
+  const raw = $('pastedResponse').value.trim(); if(!raw) return;
+  if(!pendingImgs.length){ try{ parseLooseJson(raw); }catch(e){ return; } }   // نص فقط: يبدأ التحويل فقط إن كان الرد قابلًا للقراءة
+  parsePastedResponse('auto');
+}
+function attachPastedImages(p){
+  const qs = [];
+  ['mcqs', 'clinical', 'true_false', 'short_answer', 'long_answer'].forEach(k => (p[k] || []).forEach(q => { if(q && typeof q === 'object') qs.push({k, q}); }));
+  const used = new Set(), unresolved = [];
+  const refRe = /^\s*(?:IMG|IMAGE|PIC|FIG|صورة)?\s*[#_\-: ]?\s*(\d{1,2})\s*$/i, tokRe = /\[\[\s*(?:IMG|IMAGE|صورة)\s*[#_\-: ]?\s*(\d{1,2})\s*\]\]/gi;
+  qs.forEach(({q}) => {
+    ['question', 'statement', 'scenario'].forEach(f => { if(typeof q[f] === 'string') q[f] = q[f].replace(tokRe, (m, n) => { if(!imgSrc(q.image)) q.image = 'IMG' + n; return ''; }).trim(); });
+    if(typeof q.image === 'string' && q.image.trim() && !imgSrc(q.image)){
+      const m = q.image.match(refRe);
+      if(m){ const i = +m[1] - 1; if(pendingImgs[i] && !used.has(i)){ q.image = pendingImgs[i]; used.add(i); } else unresolved.push(q); }
+      else q.image = '';
+    }
+  });
+  let left = pendingImgs.map((s, i) => i).filter(i => !used.has(i));
+  unresolved.forEach(q => { const i = left.shift(); if(i !== undefined){ q.image = pendingImgs[i]; used.add(i); } else q.image = ''; });
+  let auto = false;
+  if(left.length && qs.every(({q}) => !imgSrc(q.image))){
+    qs.filter(({k}) => ['mcqs', 'clinical', 'true_false'].includes(k)).forEach(({q}) => { const i = left.shift(); if(i !== undefined){ q.image = pendingImgs[i]; used.add(i); auto = true; } });
+  }
+  return {placed: used.size, total: pendingImgs.length, auto};
 }
 function masterPrompt(inp, reqs, clin, mat){
   const rules = activeRules().map((d, i) => `${i + 1}. ${d}`).join('\n');
@@ -1095,19 +1226,10 @@ const SCHEMA_D = {type:'object', required:KEYS, properties:{
   true_false: arr({statement:str, is_true:{type:'boolean'}, explanation:str, ...XK}),
   flashcards: arr({front:str, back:str, ...X})}};
 function fixOpts(p){ KEYS.forEach(k => (p[k] || []).forEach(q => { if(Array.isArray(q.options)) q.options = q.options.map(o => String(o).replace(/^\s*(?:[A-Da-d]|[1-4]|[أبجد])[\.\)\-:]\s+/, '')); })); return p; }
-function rmChoose(){ $('rmChooser').style.display = 'block'; $('rmBody').style.display = 'none'; rmBar(false); rmTab('home', true); }
-function rmSetMode(m){
-  rmMode = m;
-  $('tool-recallman').classList.toggle('detailed', m === 'detailed');
-  $('rmChooser').style.display = 'none'; $('rmBody').style.display = 'block';
-  $('rmModeLbl').textContent = m === 'detailed' ? 'الوضع المفصّل' : 'الوضع المبسط';
-  document.querySelectorAll('[data-mode]').forEach(e => e.classList.toggle('active-tool', e.dataset.mode === m));
-  rmBar(true); if(!$('rmBar').querySelector('.on')) rmTab('home');
-  if(m !== 'detailed'){ yieldFilter('all'); rmExam(false); deckMode(0); }
-}
+function rmEnter(){ rmBar(true); rmTab('home', true); }
 function rmPreset(p){
   const P = {mix:[8,6,4,6,3,1], board:[14,10,2,2,0,0], cards:[2,2,10,14,0,0], written:[2,0,2,4,8,4]};
-  ['numQ','numClinical','numTF','numF','numSA','numLA'].forEach((id, i) => $(id).value = P[p][i]);
+  ['numQ','numClinical','numTF','numF','numSA','numLA'].forEach((id, i) => $(id).value = P[p][i]); settingsSave();
 }
 
 /* ===== مكتبة الأعمال: عناوين، ترقيم، مجلدات، تصدير واستيراد ===== */
@@ -1151,6 +1273,7 @@ function fixItem(k, q){
     if(!q.back){ const v = pick('answer', 'definition', 'response'); if(v !== undefined) q.back = v; }
   }
   [['exam_yield', 'examYield'], ['key_clue', 'keyClue'], ['topic_tag', 'topicTag']].forEach(([n, alt]) => { if(!q[n] && q[alt]) q[n] = q[alt]; });
+  if(!q.image){ const v = pick('image_svg', 'imageSvg', 'svg', 'image_url', 'imageUrl', 'image_ref', 'imageRef', 'diagram', 'figure'); if(typeof v === 'string' && v.trim()) q.image = v; }
   return q;
 }
 function normParsed(p){
@@ -1176,10 +1299,11 @@ async function sessSave(data){
   try{
     const all = await dbAll(SESS);
     const runNo = Math.max(0, ...all.filter(s => s.tkey === key).map(s => s.runNo || 0)) + 1;
-    await dbAdd(SESS, {title, tkey:key, runNo, src:displaySrc, folderId:null, at:Date.now(), mode:rmMode, lang:genLang, diff:$('difficulty').value, text, file: uploadedImage ? {...uploadedImage, name:curFileName} : null, n, data});
+    curSessId = await dbAdd(SESS, {title, tkey:key, runNo, src:displaySrc, folderId:null, at:Date.now(), mode:rmMode, settings:settingsGet(), flags:{...flagSet}, lang:genLang, diff:$('difficulty').value, text, file: uploadedImage ? {...uploadedImage, name:curFileName} : null, n, data});
     if(contWork) contWork.prev = contWork.prev.concat(qStems(data));
   }catch(e){ showToast('تعذّر حفظ العمل في المكتبة.'); }
   displaySrc = 'gen'; sessRender();
+  return curSessId;
 }
 const SRC_AR = {gen:'مولّد من الموقع', paste:'ملصوق من الخارج', import:'مستورد من ملف'};
 function goFolder(id){ curFolder = id; sessRender(); }
@@ -1205,7 +1329,7 @@ async function sessOpen(id){
   curFileName = s.file ? s.file.name : null;
   $('fileStatus').textContent = s.file ? '📎 ' + (s.file.name || 'ملف محفوظ') : '';
   genLang = s.lang || 'en'; $('difficulty').value = s.diff || 'adaptive';
-  rmSetMode(s.mode || 'simple'); displayParsedResults(s.data, true);
+  settingsApply(s.settings || {genLang: s.lang, difficulty: s.diff}); settingsSave(); curSessId = id; displayParsedResults(s.data, true, s.flags);
   showToast('تم فتح العمل المحفوظ ✓', true);
 }
 function sheet(title, items){
@@ -1381,12 +1505,12 @@ function contPick(g){
   uploadedImage = s.file ? {mimeType: s.file.mimeType, base64: s.file.base64} : null;
   curFileName = s.file ? s.file.name : null;
   $('fileStatus').textContent = s.file ? '📎 ' + (s.file.name || 'ملف محفوظ') : '';
-  genLang = s.lang || genLang; $('difficulty').value = s.diff || 'adaptive';
+  settingsApply(s.settings || {genLang: s.lang, difficulty: s.diff}); settingsSave();
   contSet(s.title, g.flatMap(x => qStems(x.data))); rmTab('home');
 }
 const _bp0 = buildPromptText;
-buildPromptText = function(inp){
-  return _bp0(inp) + (contWork && contWork.prev.length ? '\n\nأسئلة سبق توليدها على نفس المادة، لا تكررها ولا تعد صياغتها، وغطِّ مواضع وزوايا مختلفة:\n' + contWork.prev.slice(-80).map(x => '- ' + x).join('\n') : '');
+buildPromptText = function(inp, imgMode){
+  return _bp0(inp, imgMode) + (contWork && contWork.prev.length ? '\n\nأسئلة سبق توليدها على نفس المادة، لا تكررها ولا تعد صياغتها، وغطِّ مواضع وزوايا مختلفة:\n' + contWork.prev.slice(-80).map(x => '- ' + x).join('\n') : '');
 };
 async function pasteExport(){
   let t = $('pastedResponse').value.trim();
@@ -1408,7 +1532,6 @@ function rmTab(t, fromPop){
   rmCur = t; RM_PANES.forEach(p => { $('rmP_' + p).style.display = p === t ? 'block' : 'none'; $('rmT_' + p).classList.toggle('on', p === t); }); window.scrollTo({top:0, behavior:'smooth'});
 }
 function rmBar(on){ $('rmBar').style.display = on ? 'flex' : 'none'; document.body.classList.toggle('rm-on', on); }
-function rmGo(m){ showTool('recallman'); rmSetMode(m); }
 let examMode = false, examDone = false, examSec = 0, examTimer = null, flagSet = {}, deckOn = false, deckIdx = 0;
 const fmtT = s => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
 let tmEnd = 0, tmTot = 0, tmInt = null, tmOnEnd = null, examStarted = false, examType = 'mcq', curFilt = 'all';
@@ -1425,12 +1548,16 @@ function tmTick(){
   t.classList.toggle('crit', l <= 60); t.classList.toggle('warn', l > 60 && l <= tmTot * 0.2);
   if(l <= 0){ const f = tmOnEnd; tmStop(); if(f) f(); }
 }
-const qHead = n => `<div class="qhead"><span class="qn">${genLang === 'en' ? 'Question' : 'سؤال'} ${n}</span></div>`;
+const qHead = (n, q) => `<div class="qhead"><span class="qn">${genLang === 'en' ? 'Question' : 'سؤال'} ${n}</span><span class="qmeta">${q && q.exam_yield ? `<span class="badge">${YIELD_AR[q.exam_yield] || q.exam_yield}</span>` : ''}</span></div>`;
+const qTopic = q => q && q.topic_tag ? `<div class="qtopic" dir="auto">${q.topic_tag}</div>` : '';
 function markQ(box, st){
   box.classList.remove('q-ok', 'q-bad', 'q-skip'); box.classList.add('q-' + st);
   const h = box.querySelector('.qhead'); if(!h) return;
-  const o = h.querySelector('.qs'); if(o) o.remove();
-  h.insertAdjacentHTML('beforeend', `<span class="qs qs-${st}">${{ok:'✓ إجابة صحيحة', bad:'✗ إجابة خاطئة', skip:'⚠ لم تُجب بعد'}[st]}</span>`);
+  box.querySelectorAll('.qstatus').forEach(e => e.remove());
+  const row = document.createElement('div');
+  row.className = 'qstatus';
+  row.innerHTML = `<span class="qs qs-${st}">${{ok:'✓ إجابة صحيحة', bad:'✗ إجابة خاطئة', skip:'⚠ لم تُجب بعد'}[st]}</span>`;
+  h.insertAdjacentElement('afterend', row);
 }
 
 function rqCfgHtml(){
@@ -1441,6 +1568,43 @@ function rqExamBegin(){
   if(examMode && examType === 'random' && !examStarted){ $('exMin').value = m; examBegin(); return; }
   tmStart(m, () => { showToast('انتهى الوقت'); scoreRandomQuiz(); });
 }
+/* ===== حفظ الإعدادات + علامات العمل + فلتر التقييم ===== */
+const RM_SET_IDS = ['difficulty', 'rmFocus', 'rmDepth', 'rmNote', 'numQ', 'numClinical', 'numTF', 'numF', 'numSA', 'numLA'], SET_KEY = 'rm_settings_v1';
+let curSessId = null, flT = null;
+function settingsGet(){ const o = {genLang}; RM_SET_IDS.forEach(i => { const e = $(i); if(e) o[i] = e.value; }); return o; }
+function settingsApply(o){
+  if(!o) return;
+  RM_SET_IDS.forEach(i => { const e = $(i); if(e && o[i] !== undefined && o[i] !== null) e.value = o[i]; });
+  if(o.genLang){ genLang = o.genLang; markLang(o.genLang); }
+}
+function settingsSave(){ try{ localStorage.setItem(SET_KEY, JSON.stringify(settingsGet())); }catch(e){} }
+function settingsLoad(){ try{ settingsApply(JSON.parse(localStorage.getItem(SET_KEY) || 'null')); }catch(e){} }
+['change', 'input'].forEach(ev => document.addEventListener(ev, e => { if(e.target && RM_SET_IDS.includes(e.target.id)) settingsSave(); }));
+function flagsSave(){
+  if(curSessId == null) return;
+  clearTimeout(flT);
+  flT = setTimeout(async () => { try{ const s = await dbGet(SESS, curSessId); if(s){ s.flags = {...flagSet}; await dbPut(SESS, s); } }catch(e){} }, 400);
+}
+function evBar(wrap, sel){
+  if(!wrap) return;
+  const old = wrap.querySelector('.evbar'); if(old) old.remove();
+  const boxes = [...wrap.querySelectorAll(sel)]; if(!boxes.length) return;
+  const n = s => boxes.filter(b => b.classList.contains('q-' + s)).length;
+  const bar = document.createElement('div'); bar.className = 'evbar';
+  bar.innerHTML = [['all', 'الكل', '', boxes.length], ['ok', 'صحيحة', '✓', n('ok')], ['bad', 'خاطئة', '✗', n('bad')], ['skip', 'لم تُجب', '⚠', n('skip')]]
+    .map(d => `<button type="button" class="ev ev-${d[0]}${d[0] === 'all' ? ' on' : ''}" data-k="${d[0]}"><i>${d[2]}</i>${d[1]}<b>${d[3]}</b></button>`).join('');
+  bar.onclick = e => {
+    const b = e.target.closest('.ev'); if(!b) return;
+    bar.querySelectorAll('.ev').forEach(x => x.classList.toggle('on', x === b));
+    const k = b.dataset.k; boxes.forEach(x => x.classList.toggle('hid-e', !(k === 'all' || x.classList.contains('q-' + k))));
+  };
+  wrap.prepend(bar);
+}
+const _scoreSection0 = scoreSection;
+scoreSection = function(type){ _scoreSection0(type); evBar($(tabDef(type).listId), '.mcq'); };
+const _scoreRandom0 = scoreRandomQuiz;
+scoreRandomQuiz = function(){ _scoreRandom0(); evBar($('randomQuizWrap'), '.random-quiz-card'); };
+
 function examScope(){
   if($('randomModeBtn').classList.contains('active') && randomQuiz.length) return {type:'random', n:randomQuiz.length};
   if(lastParsed && ['mcq', 'clinical', 'tf'].includes(activeTab)) return {type:activeTab, n:(lastParsed[tabDef(activeTab).dataKey] || []).length};
@@ -1495,13 +1659,13 @@ function updCounts(){
   const chips = [['all', 'كل الأسئلة', bs.length], ['flag', 'المعلّمة للمراجعة', bs.filter(b => b.dataset.f === '1').length], ...['high_yield', 'exam_trap', 'core_concept', 'subtle_nuance', 'differential_pivot'].filter(k => cnt[k]).map(k => [k, YIELD_AR[k], cnt[k]])];
   if(!chips.some(c => c[0] === curFilt)) curFilt = 'all';
   $('fstrip').innerHTML = chips.map(c => `<button type="button" class="fchip${c[0] === curFilt ? ' on' : ''}" onclick="yieldFilter('${c[0]}')">${c[1]} <b>${c[2]}</b></button>`).join('');
-  bs.forEach(b => { b.style.display = (curFilt === 'all' || (curFilt === 'flag' ? b.dataset.f === '1' : b.dataset.y === curFilt)) ? '' : 'none'; });
+  bs.forEach(b => b.classList.toggle('hid-f', !(curFilt === 'all' || (curFilt === 'flag' ? b.dataset.f === '1' : b.dataset.y === curFilt))));
 }
-function addFlag(box, key){
+function addFlag(box, key, host){
   box.dataset.f = flagSet[key] ? '1' : '0';
   const b = mk('button', 'chip dtl flagbtn' + (flagSet[key] ? ' on' : ''), '🚩 علّم للمراجعة'); b.type = 'button';
-  b.onclick = e => { e.stopPropagation(); flagSet[key] = !flagSet[key]; box.dataset.f = flagSet[key] ? '1' : '0'; b.classList.toggle('on', !!flagSet[key]); updCounts(); };
-  box.appendChild(b);
+  b.onclick = e => { e.stopPropagation(); flagSet[key] = !flagSet[key]; box.dataset.f = flagSet[key] ? '1' : '0'; b.classList.toggle('on', !!flagSet[key]); updCounts(); flagsSave(); };
+  (host || box).appendChild(b);
 }
 function deckApply(){
   const w = $('flashList'); w.classList.toggle('deck', deckOn);
@@ -1631,7 +1795,7 @@ function appExit(){
 }
 function renderView(id){
   currentTool = id;
-  if(id === 'recallman') rmChoose(); else rmBar(false);
+  if(id === 'recallman') rmEnter(); else rmBar(false);
   closeToolsMenu();
   document.querySelectorAll('.wrap').forEach(v => v.classList.toggle('view-hidden', v.id !== (id ? 'tool-' + id : 'homeView')));
   document.querySelectorAll('.tools-menu-item').forEach(el => el.classList.toggle('active-tool', el.dataset.tool === id));
@@ -1644,8 +1808,7 @@ function renderTools(){
   $('toolsGrid').innerHTML = TOOLS.map(t => `<div class="tool-card" onclick="showTool('${t.id}')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showTool('${t.id}')}"><div class="tool-card-icon" aria-hidden="true">${t.icon}</div><div class="tool-card-body"><h3>${t.name}</h3><p>${t.desc}</p></div></div>`).join('');
   $('toolsMenu').insertAdjacentHTML('beforeend', TOOLS.map(t => `<button type="button" class="tools-menu-item" data-tool="${t.id}" role="menuitem" onclick="showTool('${t.id}')"><span class="menu-icon">${t.icon}</span><span>${t.name}</span></button>`).join(''));
   document.querySelectorAll('[data-version]').forEach(e => e.textContent = VERSION);
-  sessRender(); rulesRender();
-  $('toolsMenu').querySelector('[data-tool="recallman"]').insertAdjacentHTML('afterend', '<div class="tools-menu-subs">' + ['simple','detailed'].map(m => `<button type="button" class="tools-menu-item" data-mode="${m}" role="menuitem" onclick="rmGo('${m}')"><span>${m === 'simple' ? 'الوضع المبسط' : 'الوضع المفصّل'}</span></button>`).join('') + '</div>');
+  sessRender(); rulesRender(); settingsLoad();
 }
 document.addEventListener('click', e => { const w = document.querySelector('.topbar-menu-wrap'); if(w && !w.contains(e.target)) closeToolsMenu(); });
 document.addEventListener('keydown', e => { if(e.key === 'Escape') closeToolsMenu(); });
@@ -1926,7 +2089,7 @@ function validateGenInputs(inp, allowEmptyMaterial = false){
   if(inp.numQ+inp.numClinical+inp.numSA+inp.numLA+inp.numTF+inp.numF <= 0) return 'يلزم عدد أكبر من صفر في نوع واحد على الأقل.';
   return null;
 }
-function buildPromptText(inp){
+function buildPromptText(inp, imgMode = 'svg'){
   const {text, numQ, numClinical, numSA, numLA, numTF, numF, difficulty} = inp;
   const typeReqs = [];
   if(numQ>0) typeReqs.push(`- بالضبط ${numQ} سؤال اختيار من متعدد (4 اختيارات، اختيار واحد صحيح؛ وزّع correct_index متنوعًا على 0 و1 و2 و3 وليس أغلبها B/C)`);
@@ -1942,9 +2105,9 @@ function buildPromptText(inp){
 
   const langNote = LANG_INSTRUCTIONS[genLang] || LANG_INSTRUCTIONS.en;
 
-  const materialNote = text
+  const materialNote = imgNote(imgMode) + (text
     ? '\n\nالنص الدراسي:\n' + text
-    : '\n\nالمادة الدراسية: لم تُرفق مادة داخل هذا البرومبت. بعد لصق البرومبت في تطبيق الذكاء الاصطناعي، أرفق أو ألصق المادة الدراسية، ثم طبّق التعليمات عليها. لا تعتمد على معلومات خارج المادة إلا إذا طُلب ذلك صراحة.';
+    : '\n\nالمادة الدراسية: لم تُرفق مادة داخل هذا البرومبت. بعد لصق البرومبت في تطبيق الذكاء الاصطناعي، أرفق أو ألصق المادة الدراسية، ثم طبّق التعليمات عليها. لا تعتمد على معلومات خارج المادة إلا إذا طُلب ذلك صراحة.');
 
   if(rmMode === 'detailed') return masterPrompt(inp, typeReqs, clinicalNote, materialNote);
   return `أنت مساعد مذاكرة طبي. من المادة الدراسية التي سيقدمها المستخدم، جهّز:\n${typeReqs.join('\n')}\n\nمستوى الصعوبة المطلوب: ${DIFFICULTY_LABELS[difficulty] || DIFFICULTY_LABELS.adaptive}.${clinicalNote}\n\nمهم جدًا — لغة الرد:\n${langNote}\n\n${FORMAT_NOTE}\n\nأي نوع عدده صفر، أعده مصفوفة فارغة [] إن كان الرد JSON.${materialNote}`;
@@ -1958,12 +2121,13 @@ function fileAttachmentNote(){
 }
 
 // نسخ البرومبت: مع مادة = مبني عليها، بدون مادة = برومبت عام بالإعدادات الحالية
-async function copyPrompt(instructions, label){
+async function copyPrompt(instructions, label, imgMode){
   clearError();
   const inp = collectGenInputs(), err = validateGenInputs(inp, true);
   if(err){ showError(err); return; }
   const status = $('genStatus'), isGeneral = !inp.text && !uploadedImage;
-  const text = fileAttachmentNote() + buildPromptText(inp) + '\n\n' + instructions;
+  if(imgOn() && imgMode === 'json') instructions = instructions.replace('لا تضف مفاتيح إضافية.', 'لا تضف مفاتيح إضافية عدا image_svg المذكور في قاعدة الصور.');
+  const text = fileAttachmentNote() + buildPromptText(inp, imgMode || 'svg') + '\n\n' + instructions;
   if(await copyTextToClipboard(text)){
     $('promptFallbackBox').style.display = 'none';
     status.textContent = `تم نسخ البرومبت ${label} ✓`;
@@ -1973,8 +2137,8 @@ async function copyPrompt(instructions, label){
     status.textContent = 'النسخ التلقائي غير متاح — انسخ يدويًا من الصندوق أدناه.';
   }
 }
-const copyPromptJson = () => copyPrompt(rmMode === 'detailed' ? JSON_D : MANUAL_JSON_INSTRUCTIONS, 'للاستخدام هنا');
-const copyPromptReadable = () => copyPrompt(rmMode === 'detailed' ? READ_D : MANUAL_READABLE_INSTRUCTIONS, 'للرد المباشر');
+const copyPromptJson = () => copyPrompt(rmMode === 'detailed' ? JSON_D : MANUAL_JSON_INSTRUCTIONS, 'للاستخدام هنا', 'json');
+const copyPromptReadable = () => copyPrompt(rmMode === 'detailed' ? READ_D : MANUAL_READABLE_INSTRUCTIONS, 'للرد المباشر', 'readable');
 
 /* ===== 8) عرض النتائج ===== */
 /** Minimal markdown → HTML for answers/explanations */
@@ -2055,7 +2219,7 @@ function markLang(lang){
 }
 // أزرار اللغة تحدد لغة التوليد التالي، وتعرض نتيجة اللغة المخزنة إن وُجدت
 function setGenLang(lang){
-  genLang = lang;
+  genLang = lang; settingsSave();
   markLang(lang);
   if(resultsCache[lang]) renderResults(resultsCache[lang]);
 }
@@ -2100,8 +2264,8 @@ function renderResults(parsed){
   showTab(activeTab);
 }
 
-function displayParsedResults(parsed, skipSave){
-  parsed = normParsed(parsed); fixOpts(parsed); flagSet = {}; curFilt = 'all'; rmExam(false, true); deckOn = false;
+function displayParsedResults(parsed, skipSave, flags){
+  parsed = normParsed(parsed); fixOpts(parsed); flagSet = flags ? {...flags} : {}; curFilt = 'all'; if(!skipSave) curSessId = null; rmExam(false, true); deckOn = false;
   resultsCache = {ar:null, en:null, mixed:null};
   resultsCache[genLang] = parsed;
   lastParsed = parsed;
@@ -2112,7 +2276,7 @@ function displayParsedResults(parsed, skipSave){
   renderResults(parsed);
   $('pastedResponse').value = JSON.stringify(parsed, null, 2);   // لإعادة الاستخدام لاحقًا
   updCounts(); $('contCard').style.display = ''; $('resEmpty').style.display = 'none'; rmTab('res');
-  if(!skipSave) sessSave(parsed);
+  if(!skipSave) return sessSave(parsed);
 }
 
 // MCQ والسريرية وصح/خطأ: نفس البنية، الاختيار يظهر الصح والخطأ والتعليل فورًا ثم يُثبَّت
@@ -2121,7 +2285,7 @@ function renderQuiz(type, list){
   wrap.innerHTML = '';
   if(!list.length){ wrap.innerHTML = `<div class="empty">${d.empty}</div>`; return; }
   list.forEach((q, qi) => {
-    const box = mk('div', 'mcq', qHead(qi+1) + (type === 'clinical' ? scenarioHtml(q.scenario) : '') + `<div class="q">${isTF ? q.statement : q.question}</div>` + metaHtml(q));
+    const box = mk('div', 'mcq', qHead(qi+1, q) + (type === 'clinical' ? scenarioHtml(q.scenario) : '') + `<div class="q">${isTF ? q.statement : q.question}</div>` + qImg(q) + qTopic(q));
     box.dataset.y = q.exam_yield || 'none';
     const optsWrap = isTF ? mk('div', 'tf-options') : box;
     const correctIdx = isTF ? (q.is_true ? 0 : 1) : q.correct_index;
@@ -2159,7 +2323,7 @@ function renderReveal(type, list){
   wrap.innerHTML = '';
   if(!list.length){ wrap.innerHTML = `<div class="empty">${d.empty}</div>`; return; }
   list.forEach((q, qi) => {
-    const box = mk('div', 'sa', `${qHead(qi+1)}<div class="q">${q.question}</div>${metaHtml(q)}<button class="btn-primary">إظهار الإجابة</button><div class="ans"><div class="md-body">${renderMarkdown(q.answer || '')}</div></div>`);
+    const box = mk('div', 'sa', `${qHead(qi+1, q)}<div class="q">${q.question}</div>${qImg(q)}${qTopic(q)}<button class="btn-primary">إظهار الإجابة</button><div class="ans"><div class="md-body">${renderMarkdown(q.answer || '')}</div></div>`);
     box.dataset.y = q.exam_yield || 'none';
     addFlag(box, type + qi);
     const btn = box.querySelector('button'), ans = box.querySelector('.ans');
@@ -2179,12 +2343,13 @@ function renderFlashcards(list){
   list.forEach((c, i) => {
     const el = document.createElement('div');
     el.className = 'flash';
-    let flipped = false;
+    let flipped = false; el.dataset.y = c.exam_yield || 'none';
     function render(){
       const side = flipped ? 'الإجابة' : 'السؤال';
       const body = flipped ? renderMarkdown(c.back||'') : renderMarkdown(c.front||'');
       el.classList.toggle('flipped', flipped);
       el.innerHTML = `<div class="num">${i+1}</div><div><div class="side">${side}</div>${metaHtml(c)}<div class="txt md-body">${body}</div></div>`;
+      addFlag(el, 'flash' + i, el.lastElementChild);
     }
     render();
     el.onclick = () => { flipped = !flipped; render(); };
@@ -2254,9 +2419,9 @@ function startRandomQuiz(){
   if(!randomQuiz.length){   // الاختبار الموجود يُعرض بنفس ترتيبه، الخلط الجديد من زره فقط
     const P = lastParsed;
     const pool = [
-      ...(P.mcqs || []).map(q => ({type:'mcq', question:q.question, options:q.options || [], correct:q.correct_index, explanation:q.explanation || ''})),
-      ...(P.clinical || []).map(q => ({type:'clinical', scenario:q.scenario || '', question:q.question, options:q.options || [], correct:q.correct_index, explanation:q.explanation || ''})),
-      ...(P.true_false || []).map(q => ({type:'tf', statement:q.statement, correct:q.is_true, explanation:q.explanation || ''}))
+      ...(P.mcqs || []).map(q => ({type:'mcq', question:q.question, options:q.options || [], correct:q.correct_index, explanation:q.explanation || '', image:q.image, exam_yield:q.exam_yield, topic_tag:q.topic_tag})),
+      ...(P.clinical || []).map(q => ({type:'clinical', scenario:q.scenario || '', question:q.question, options:q.options || [], correct:q.correct_index, explanation:q.explanation || '', image:q.image, exam_yield:q.exam_yield, topic_tag:q.topic_tag})),
+      ...(P.true_false || []).map(q => ({type:'tf', statement:q.statement, correct:q.is_true, explanation:q.explanation || '', image:q.image, exam_yield:q.exam_yield, topic_tag:q.topic_tag}))
     ];
     if(!pool.length){ showError('لا توجد أسئلة MCQ أو سريرية أو صح/خطأ لبدء الاختبار العشوائي.'); return; }
     randomQuiz = shuffleArray(pool);
@@ -2297,7 +2462,7 @@ function renderRandomQuiz(){
   const wrongItems = [];
   randomQuiz.forEach((q, qi) => {
     const isTF = q.type === 'tf';
-    const box = mk('div', 'random-quiz-card', `<div class="random-type">${RANDOM_LABELS[q.type]}</div>` + qHead(qi+1) + (q.type === 'clinical' ? scenarioHtml(q.scenario) : '') + `<div class="q">${isTF ? q.statement : q.question}</div>`);
+    const box = mk('div', 'random-quiz-card', `<div class="random-type">${RANDOM_LABELS[q.type]}</div>` + qHead(qi+1, q) + (q.type === 'clinical' ? scenarioHtml(q.scenario) : '') + `<div class="q">${isTF ? q.statement : q.question}</div>` + qImg(q) + qTopic(q));
     const optsWrap = isTF ? mk('div', 'tf-options') : box;
     const chosen = randomAnswers[qi], answered = chosen != null;
     const isCorrect = answered && chosen === q.correct;
@@ -2365,7 +2530,7 @@ async function generate(){
   try{
     const data = await callGeminiWithRetry({
       contents: [{parts}],
-      generationConfig: {responseMimeType:"application/json", responseSchema:rmMode === 'detailed' ? SCHEMA_D : SCHEMA, ...(rmMode === 'detailed' ? {temperature:0.65} : {}), thinkingConfig:{thinkingLevel:"high"}}
+      generationConfig: {responseMimeType:"application/json", responseSchema:imgSchema(rmMode === 'detailed' ? SCHEMA_D : SCHEMA), ...(rmMode === 'detailed' ? {temperature:0.65} : {}), thinkingConfig:{thinkingLevel:"high"}}
     }, (model, attempt, max, reason) => { status.textContent = `${reason} (${model})، محاولة ${attempt}/${max}...`; },
        (oldModel, newModel) => { status.textContent = `${oldModel} فشل بعد 3 محاولات، التحويل إلى ${newModel}...`; });
     const raw = data.candidates?.[0]?.content?.parts?.[0]?.text;
@@ -2423,10 +2588,34 @@ function parsePastedResponse(srcTag){
   let parsed;
   try{ parsed = parseLooseJson(raw); }
   catch(e){ showError('تعذّر قراءة الرد كـ JSON صحيح. (' + e.message + ')'); return; }
-  displaySrc = srcTag === 'import' ? 'import' : 'paste'; displayParsedResults(normParsed(parsed));
+  displaySrc = srcTag === 'import' ? 'import' : 'paste';
+  parsed = normParsed(parsed);
+  const hadImgs = pendingImgs.length, info = hadImgs ? attachPastedImages(parsed) : null;
+  if(srcTag === 'auto' && pasteAutoId){ try{ dbDel(SESS, pasteAutoId); }catch(e){} } pasteAutoId = null;
+  const pr = displayParsedResults(parsed);
+  if(srcTag === 'auto' && pr && pr.then) pr.then(id => { pasteAutoId = id; });
+  if(hadImgs){
+    pendingImgs = []; renderPasteImgs();
+    showToast(info.placed ? `تم وضع ${info.placed} صورة في بطاقات الأسئلة${info.auto ? ' بالترتيب (لم يحدد الرد مواضعها)' : ''}${info.placed < info.total ? ` — ${info.total - info.placed} لم تُستخدم` : ''} ✓` : 'لم يُربط أي صورة بسؤال، راجع رموز الصور في الرد.', !!info.placed);
+  }
   $('pasteStatus').textContent = 'تم التحويل ✓';
 }
 
+
+$('pastedResponse').addEventListener('paste', async e => {
+  const cd = e.clipboardData; if(!cd) return;
+  const files = [...(cd.files || [])].filter(f => /^image\//.test(f.type));
+  let htmlImgs = [];
+  if(!files.length){ const h = cd.getData('text/html'); if(h && /<img/i.test(h)){ const d = new DOMParser().parseFromString(h, 'text/html'); htmlImgs = [...d.querySelectorAll('img')].map(i => i.getAttribute('src') || '').filter(s => /^data:image\//i.test(s)); } }
+  const hasText = !!cd.getData('text/plain');
+  if(files.length || htmlImgs.length){
+    if(!hasText) e.preventDefault();
+    for(const f of files){ const u = await readAsDataUrl(f); if(u) await addPendingImg(u); }
+    for(const s of htmlImgs) await addPendingImg(s);
+    renderPasteImgs(); pasteAuto(); return;
+  }
+  setTimeout(pasteAuto, 60);
+});
 /* ===== 12) أداة PromptMan ===== */
 // الأوامر الأساسية مولّدة من ملف الأوامر. معرّف كل أمر c1..cN بالترتيب، فأي أمر أساسي جديد يُضاف في آخر القائمة فقط حتى لا تتغير المعرّفات المحفوظة (الاختيارات والتعديلات).
 const PM_BASE = [
